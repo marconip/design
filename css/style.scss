@@ -51,6 +51,12 @@ li {
     }
 }
 
+p {
+    a {
+        font-weight: 500;
+    }
+}
+
 h1,
 h2,
 h3,
@@ -77,6 +83,7 @@ h1 {
 h2 {
     font-size: $s26;
     color: var(--titulos);
+    margin-bottom: 10px;
 
     @include media(md-abaixo) {
         font-size: $s22;
@@ -107,7 +114,7 @@ h4 {
 h5 {
     font-size: $s17;
     font-weight: 600;
-    
+
     @include media(sm-abaixo) {
         text-align: center;
         margin-bottom: 30px;
@@ -220,7 +227,7 @@ h5 {
         min-width: 159px;
         padding: 4px;
     }
- 
+
     &:hover {
         border-color: var(--primaria);
         background-color: var(--fundo);
@@ -544,7 +551,7 @@ figure {
 
     h2 {
         font-size: $s26;
-        color: var(--primaria);
+        color: lighten($color: #D4AF37, $amount: 20%);
 
         @include media(sm-abaixo) {
             font-size: $s16;
@@ -579,15 +586,23 @@ figure {
 
 [class*="serv-"] {
     min-height: 340px;
-    border: 1px solid;
+    border-width: 1px 1px 1px 0px;
+    border-style: solid;
     border-color: var(--primaria);
     padding: 15px 5px;
-    border-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
     background-color: white;
 
     @include media(lg) {
         min-height: 270px;
         font-size: $s16;
+    }
+
+    @include media(sm-abaixo) {
+        border-width: 0px 1px 1px 1px;
+        border-top-right-radius: 0px;
+        border-bottom-left-radius: 10px;
     }
 }
 
@@ -595,10 +610,20 @@ figure {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    border-width: 1px 0px 1px 1px;
+    border-style: solid;
+    border-color: var(--primaria);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    background-color: white;
 
     @include media(sm-abaixo) {
         flex-direction: row;
         justify-content: space-between;
+        border-width: 1px 1px 0px 1px;
+        padding-top: 15px;
+        border-top-right-radius: 10px;
+        border-bottom-left-radius: 0px;
     }
 
     h4 {
@@ -723,7 +748,7 @@ figure {
 }
 
 .hr {
-    max-width: 80%!important;
+    max-width: 80% !important;
     margin: 40px auto 30px auto;
     border-bottom: 1px solid;
     border-color: var(--primaria);
@@ -731,8 +756,18 @@ figure {
 
 footer {
     background-color: var(--rodape);
+
+    a {
+        font-size: 16px;
+        text-decoration: none;
+        color: white;
+
+        &:hover {
+            color: var(--primaria);
+        }
+    }
 }
- 
+
 .footer {
     padding: 30px 20px 10px 20px;
 
@@ -939,6 +974,7 @@ footer {
         }
     }
 }
+
 /*FILTRO PORTFOLIO ANIMAÇÃO*/
 .filter-item li {
     transform: scale(1);
@@ -1063,6 +1099,7 @@ footer {
         }
     }
 }
+
 /******* PORTFOLIO FIM *********/
 
 /******* AVISO COOKIES *********/
@@ -1129,6 +1166,7 @@ footer {
         max-width: 100%;
     }
 }
+
 /******* FIM AVISO COOKIES *****/
 
 /******* WHATSAPP FLUTUANTE *****/

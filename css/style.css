@@ -57,6 +57,10 @@ li a:hover {
   color: var(--link-hover) !important;
 }
 
+p a {
+  font-weight: 500;
+}
+
 h1,
 h2,
 h3,
@@ -84,6 +88,7 @@ h1 {
 h2 {
   font-size: 1.625rem;
   color: var(--titulos);
+  margin-bottom: 10px;
 }
 @media (max-width: 991.98px) {
   h2 {
@@ -547,7 +552,7 @@ figure {
 }
 .banner-titulos h2 {
   font-size: 1.625rem;
-  color: var(--primaria);
+  color: rgb(230.049382716, 208.5802469136, 138.950617284);
 }
 @media (max-width: 767.98px) {
   .banner-titulos h2 {
@@ -582,10 +587,12 @@ figure {
 
 [class*=serv-] {
   min-height: 340px;
-  border: 1px solid;
+  border-width: 1px 1px 1px 0px;
+  border-style: solid;
   border-color: var(--primaria);
   padding: 15px 5px;
-  border-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
   background-color: white;
 }
 @media (min-width: 992px) and (max-width: 1199.98px) {
@@ -594,16 +601,33 @@ figure {
     font-size: 1rem;
   }
 }
+@media (max-width: 767.98px) {
+  [class*=serv-] {
+    border-width: 0px 1px 1px 1px;
+    border-top-right-radius: 0px;
+    border-bottom-left-radius: 10px;
+  }
+}
 
 .menu-servicos {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  border-width: 1px 0px 1px 1px;
+  border-style: solid;
+  border-color: var(--primaria);
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  background-color: white;
 }
 @media (max-width: 767.98px) {
   .menu-servicos {
     flex-direction: row;
     justify-content: space-between;
+    border-width: 1px 1px 0px 1px;
+    padding-top: 15px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 0px;
   }
 }
 .menu-servicos h4 {
@@ -736,6 +760,14 @@ figure {
 
 footer {
   background-color: var(--rodape);
+}
+footer a {
+  font-size: 16px;
+  text-decoration: none;
+  color: white;
+}
+footer a:hover {
+  color: var(--primaria);
 }
 
 .footer {
